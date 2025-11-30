@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventuras na Programação! 🚀</title>
+    <style>
+        /* ========== ESTILOS ========== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7fc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .main-header {
+            background-color: #6a1bb4;
+            color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .main-header nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .main-header nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .main-header nav a:hover {
+            color: #ffd700;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-start {
+            background-color: #ffd700;
+            color: #6a1bb4;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-start:hover {
+            background-color: #ffc107;
+            transform: translateY(-3px);
+        }
+
+        .btn-module {
+            background-color: #8b45f0;
+            color: #fff;
+        }
+
+        .btn-module:hover {
+            background-color: #6a1bb4;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        #home-page {
+            background: linear-gradient(to right, #6a1bb4, #8b45f0);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        #home-page .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-image {
+            max-width: 90%;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .modules-overview {
+            padding: 60px 0;
+            text-align: center;
+            background-color: #e6ecf7;
+        }
+
+        .modules-overview h3 {
+            font-size: 2.5rem;
+            color: #6a1bb4;
+            margin-bottom: 40px;
+        }
+
+        .module-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            text-align: left;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h4 {
+            font-size: 1.6rem;
+            color: #6a1bb4;
+            margin-bottom: 12px;
+        }
+
+        .lesson-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .lesson-section h3 {
+            color: #ff6f00;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .analogy {
+            background-color: #fff0b3;
+            border-left: 5px solid #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tio-note {
+            background-color: #e8f5e9;
+            border-left: 5px solid #43a047;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        .flashcard {
+            background: white;
+            border: 2px solid #6a1bb4;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .flashcard.flipped {
+            background-color: #f0f0ff;
+        }
+        .flashcard-front, .flashcard-back {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .flashcard-back {
+            display: none;
+            color: #6a1bb4;
+        }
+        .flashcard.flipped .flashcard-front {
+            display: none;
+        }
+        .flashcard.flipped .flashcard-back {
+            display: block;
+        }
+
+        .quiz-question {
+            background: #f9f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #8b45f0;
+        }
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .quiz-option:hover {
+            background: #f0f0ff;
+        }
+        .quiz-option.selected {
+            border-color: #6a1bb4;
+            background: #e6ecf7;
+        }
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .quiz-feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .quiz-feedback.incorrect {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .practice-area {
+            text-align: center;
+            padding: 40px;
+            border: 2px dashed #8b45f0;
+            border-radius: 15px;
+        }
+
+        .instruction {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #6a1bb4;
+        }
+
+        .blocks-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .block {
+            background-color: #38b438;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: grab;
+            box-shadow: 0 4px #2a8a2a;
+            transition: transform 0.1s;
+        }
+
+        .sequence-target {
+            min-height: 100px;
+            border: 2px solid #6a1bb4;
+            background-color: #f0f0ff;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .conclusion {
+            background: linear-gradient(to right, #e3f2fd, #bbdefb);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #90caf9;
+        }
+
+        .main-footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+            .blocks-container {
+                gap: 10px;
+            }
+            .block {
+                padding: 8px 15px;
+                font-size: 0.95rem;
+            }
+            .lesson-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Aventuras na Programação! 🚀</h1>
+            <nav>
+                <ul>
+                    <li><a onclick="showPage('home-page')">Início</a></li>
+                    <li><a onclick="showPage('modulo1-page')">Módulo 1</a></li>
+                    <li><a onclick="showPage('modulo2-page')">Módulo 2</a></li>
+                    <li><a onclick="showPage('modulo3-page')">Módulo 3</a></li>
+                    <li><a onclick="showPage('modulo4-page')">Módulo 4</a></li>
+                    <li><a onclick="showPage('modulo5-page')">Módulo 5</a></li>
+                    <li><a onclick="showPage('modulo6-page')">Módulo 6</a></li>
+                    <li><a onclick="showPage('modulo7-page')">Módulo 7</a></li>
+                    <li><a href="https://scratch.mit.edu/" target="_blank">Praticar no Scratch</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME -->
+        <section id="home-page" class="page-content active">
+            <div class="container">
+                <img src="https://via.placeholder.com/600x400/FFD700/6a1bb4?text=Bem-vindos+Pedro+e+João" alt="Ilustração de crianças programando com diversão." class="hero-image">
+                <div class="hero-content">
+                    <h2>Olá, meus campeões! 👋</h2>
+                    <p>Vocês estão prestes a embarcar em uma jornada maravilhosa pela programação. Cada módulo traz um novo superpoder. Explorem com calma, brinquem, errem e aprendam — porque aqui, cada passo conta!</p>
+                    <a onclick="showPage('modulo1-page')" class="btn btn-start">Começar Módulo 1</a>
+                </div>
+            </div>
+
+            <section class="modules-overview">
+                <div class="container">
+                    <h3>Seus 7 Superpoderes da Programação</h3>
+                    <div class="module-cards">
+                        <div class="card">
+                            <h4>Módulo 1: Sequência</h4>
+                            <p>Dar ordens claras, como um capitão! ⚓</p>
+                            <a onclick="showPage('modulo1-page')" class="btn btn-module">Explorar</a>
+                        </div>
+                        <div class="card">
+                            <h4>Módulo 2: Repetição</h4>
+                            <p>Economize tempo como um inventor! ⚙️</p>
+                            <a onclick="showPage('modulo2-page')" class="btn btn-module">Explorar</a>
+                        </div>
+                        <div class="card">
+                            <h4>Módulo 3: Decisão</h4>
+                            <p>Ensine seu programa a pensar! 🦸</p>
+                            <a onclick="showPage('modulo3-page')" class="btn btn-module">Explorar</a>
+                        </div>
+                        <div class="card">
+                            <h4>Módulo 4: Eventos</h4>
+                            <p>Faça seu jogo reagir ao jogador! 🎮</p>
+                            <a onclick="showPage('modulo4-page')" class="btn btn-module">Explorar</a>
+                        </div>
+                        <div class="card">
+                            <h4>Módulo 5: Variáveis</h4>
+                            <p>Guarde pontos, vidas e nomes! 🧰</p>
+                            <a onclick="showPage('modulo5-page')" class="btn btn-module">Explorar</a>
+                        </div>
+                        <div class="card">
+                            <h4>Módulo 6: Mensagens</h4>
+                            <p>Faça personagens conversarem! 🗨️</p>
+                            <a onclick="showPage('modulo6-page')" class="btn btn-module">Explorar</a>
+                        </div>
+                        <div class="card">
+                            <h4>Módulo 7: Funções</h4>
+                            <p>Crie seus blocos mágicos! 🧙‍♂️</p>
+                            <a onclick="showPage('modulo7-page')" class="btn btn-module">Explorar</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ========== MÓDULO 1: SEQUÊNCIA ========== -->
+        <section id="modulo1-page" class="page-content">
+            <div class="container">
+                <h2>Módulo 1: Sequência e Comandos 🤖</h2>
+                <div class="lesson-section">
+                    <h3>🎯 O que é um Comando?</h3>
+                    <p>Um <strong>comando</strong> é uma ordem simples que você dá ao computador — igual quando você pede ao seu amigo para passar a bola no vôlei! 🏐</p>
+                    <p>Em programação, cada "bloco" é um comando: <strong>“Mover 10 passos”</strong>, <strong>“Dizer Olá!”</strong>, <strong>“Girar 15 graus”</strong>.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧩 A Regra de Ouro: A Sequência!</h3>
+                    <p>O computador é super obediente… mas <strong>não adivinha</strong> o que você quer! Ele faz <em>exatamente</em> o que você manda — e <strong>na ordem certa</strong>.</p>
+                    <div class="analogy">
+                        <strong>💡 Analogia da Receita de Bolo:</strong><br>
+                        Se você tentar <strong>assar antes de misturar</strong> os ingredientes, o bolo não sai! 🎂<br>
+                        Na programação, a ordem também importa MUITO!
+                    </div>
+                </div>
+                <div class="lesson-section practice-area">
+                    <h3>🎮 Desafio da Sequência</h3>
+                    <p class="instruction">Ordem correta para o robô: Frente → Direita → Frente</p>
+                    <div class="blocks-container" id="available-blocks1">
+                        <div class="block" draggable="true" id="b1-3">Mover para Frente</div>
+                        <div class="block" draggable="true" id="b1-1">Mover para Frente</div>
+                        <div class="block" draggable="true" id="b1-2">Girar à Direita</div>
+                    </div>
+                    <div class="sequence-target" id="target1">
+                        <p>Arraste aqui na ordem correta.</p>
+                    </div>
+                    <button class="btn btn-module" onclick="checkSequence1()">Verificar Sequência</button>
+                    <p id="msg1"></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🃏 Flashcards – Revise Rápido!</h3>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">O que é um comando?</div>
+                        <div class="flashcard-back">Uma instrução simples que o computador executa (ex: mover, falar).</div>
+                    </div>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">Por que a ordem importa?</div>
+                        <div class="flashcard-back">O computador obedece EXATAMENTE na ordem dada — como uma receita!</div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧠 Quiz Final</h3>
+                    <div class="quiz-question">
+                        <p>1. O que acontece se trocar a ordem dos comandos?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">O computador corrige sozinho.</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">O programa executa na nova ordem — pode dar errado!</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">O Scratch ignora comandos fora de ordem.</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>2. Qual é um exemplo de comando?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Mover 10 passos</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Ir à escola</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Sonhar com férias</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>3. Programar é como...</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Esperar o computador adivinhar.</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Dar instruções claras, passo a passo.</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Deixar tudo aleatório.</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+                <div class="tio-note">
+                    💌 <strong>Recado do Tio Edipo:</strong> Cada vez que vocês acertam a sequência, estão treinando o cérebro para pensar como engenheiros e artistas. Errou? Tente de novo! O futuro já está esperando por vocês. ❤️
+                </div>
+                <div class="lesson-section">
+                    <h3>🚀 Próximo Passo: Pratique no Scratch!</h3>
+                    <p>Crie um gato que <strong>anda, fala e dança</strong> — com os comandos na ordem certa!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 2: REPETIÇÃO ========== -->
+        <section id="modulo2-page" class="page-content">
+            <div class="container">
+                <h2>Módulo 2: Repetição (Loops) 🔁</h2>
+                <div class="lesson-section">
+                    <h3>🎯 O que é um Loop?</h3>
+                    <p>Um <strong>loop</strong> é um bloco que faz o computador <strong>repetir comandos várias vezes</strong> sem você precisar copiar e colar!</p>
+                    <p>Ex: <strong>“Repita 10 vezes: Pular”</strong> → o personagem pula 10 vezes com apenas 2 blocos!</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧩 Por que usar loops?</h3>
+                    <p>Sem loop: você escreve “Mover” 10 vezes. 😓<br>
+                    Com loop: escreve uma vez e manda repetir! 😎</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>💡 Analogia do Desenho em Espiral</h3>
+                    <div class="analogy">
+                        Para desenhar uma espiral, você faz:<br>
+                        <strong>“Avance um pouco → Gire um pouco → Repita 50 vezes”</strong>.<br>
+                        Com um loop, o computador faz isso em 2 segundos! 🌀
+                    </div>
+                </div>
+                <div class="lesson-section practice-area">
+                    <h3>🎮 Desafio do Loop</h3>
+                    <p class="instruction">Crie um loop que repita 3 vezes: Mover → Girar</p>
+                    <div class="blocks-container" id="available-blocks2">
+                        <div class="block" draggable="true" id="b2-loop">🔁 Repetir 3 vezes</div>
+                        <div class="block" draggable="true" id="b2-move">Mover para Frente</div>
+                        <div class="block" draggable="true" id="b2-turn">Girar à Direita</div>
+                    </div>
+                    <div class="sequence-target" id="target2">
+                        <p>Arraste “Repetir” e depois os comandos dentro dele.</p>
+                    </div>
+                    <button class="btn btn-module" onclick="checkLoop2()">Verificar Loop</button>
+                    <p id="msg2"></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🃏 Flashcards</h3>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">O que é um loop?</div>
+                        <div class="flashcard-back">Um bloco que repete comandos várias vezes.</div>
+                    </div>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">Qual a vantagem?</div>
+                        <div class="flashcard-back">Menos código, menos erros, mais tempo para criar!</div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧠 Quiz Final</h3>
+                    <div class="quiz-question">
+                        <p>1. O que faz “Repetir 5 vezes: Mover 10 passos”?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Move 50 passos no total</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Move só 10 passos</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Move 5 passos</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>2. Sem loops, o que acontece?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">O código fica mais rápido</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Você repete o mesmo bloco várias vezes</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">O programa para de funcionar</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>3. Loops ajudam a...</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Deixar o fundo mais bonito</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Economizar tempo e evitar erros</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Fazer o personagem mais alto</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+                <div class="tio-note">
+                    💌 <strong>Recado do Tio Edipo:</strong> Quando vocês usam um loop, estão pensando como os grandes cientistas: automatizando o simples para focar no incrível. Um dia, talvez vocês criem um robô que plante árvores… e tudo começa com esse “Repetir” que vocês dominaram hoje. 🌍
+                </div>
+                <div class="lesson-section">
+                    <h3>🚀 Próximo Passo: Pratique no Scratch!</h3>
+                    <p>Faça um personagem desenhar um <strong>quadrado</strong> usando “Repetir 4 vezes”!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 3: CONDICIONAIS ========== -->
+        <section id="modulo3-page" class="page-content">
+            <div class="container">
+                <h2>Módulo 3: Condicionais – Tomada de Decisão 🧠</h2>
+                <div class="lesson-section">
+                    <h3>🎯 O que é uma Condicional?</h3>
+                    <p>Uma <strong>condicional</strong> é uma regra do tipo: <strong>“Se algo acontecer, então faça isso.”</strong></p>
+                    <p>Ex: <strong>Se tocar na borda, então diga “Ui!”</strong></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧩 Como funciona no Scratch?</h3>
+                    <p>Usamos o bloco: <code>se &lt;condição&gt; então</code></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>💡 Analogia do Guarda-Chuva Mágico</h3>
+                    <div class="analogy">
+                        Um guarda-chuva que <strong>só abre se estiver chovendo</strong>. ☔<br>
+                        É assim que funciona uma condicional: <strong>“Se chover → abrir”</strong>.
+                    </div>
+                </div>
+                <div class="lesson-section practice-area">
+                    <h3>🎮 Desafio da Condicional</h3>
+                    <p class="instruction">Monte: Se tocar no osso → “Quero brincar!”</p>
+                    <div class="blocks-container" id="available-blocks3">
+                        <div class="block" draggable="true" id="b3-if">Se tocar no osso</div>
+                        <div class="block" draggable="true" id="b3-say">Dizer: “Miau! Quero brincar!”</div>
+                    </div>
+                    <div class="sequence-target" id="target3">
+                        <p>Arraste a condição e a ação.</p>
+                    </div>
+                    <button class="btn btn-module" onclick="checkCond3()">Verificar Condicional</button>
+                    <p id="msg3"></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🃏 Flashcards</h3>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">O que é uma condicional?</div>
+                        <div class="flashcard-back">Uma regra do tipo “Se… então…”</div>
+                    </div>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">O que acontece se for falso?</div>
+                        <div class="flashcard-back">O computador ignora a ação e continua.</div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧠 Quiz Final</h3>
+                    <div class="quiz-question">
+                        <p>1. O que é necessário para a ação acontecer?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">A condição deve ser verdadeira</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">A condição deve ser falsa</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">O computador decide sozinho</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>2. Sem condicionais, o personagem...</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Pensa por si só</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Faz a mesma coisa o tempo todo</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Para de funcionar</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>3. Condicionais são úteis para...</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Reagir a situações diferentes</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Mudar a cor do fundo</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Apenas fazer o personagem falar</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+                <div class="tio-note">
+                    💌 <strong>Recado do Tio Edipo:</strong> Programar com decisões é como ensinar seu amigo a tomar boas escolhas. E vocês? Já estão aprendendo a tomar as <strong>melhores decisões da vida</strong>: estudar, criar, persistir. Eu já acredito. Hoje. Agora. 💪
+                </div>
+                <div class="lesson-section">
+                    <h3>🚀 Próximo Passo: Pratique no Scratch!</h3>
+                    <p>Crie um jogo onde o personagem <strong>fala algo diferente</strong> ao tocar em objetos!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 4: EVENTOS ========== -->
+        <section id="modulo4-page" class="page-content">
+            <div class="container">
+                <h2>Módulo 4: Eventos – Reaja ao Mundo! 🎮</h2>
+                <div class="lesson-section">
+                    <h3>🎯 O que é um Evento?</h3>
+                    <p>Um <strong>evento</strong> é algo que acontece (clique, tecla, toque) e faz seu programa <strong>reagir</strong>!</p>
+                    <p>Ex: <strong>“Quando clicar na bandeira → comece o jogo”</strong></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧩 Como funciona no Scratch?</h3>
+                    <p>Os eventos ficam no <strong>topo</strong> do seu código, como um "gatilho".</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>💡 Analogia do Alarme do Relógio</h3>
+                    <div class="analogy">
+                        Seu despertador toca <strong>quando</strong> chega a hora certa. ⏰<br>
+                        Assim são os eventos: eles acontecem <strong>só no momento certo</strong>.
+                    </div>
+                </div>
+                <div class="lesson-section practice-area">
+                    <h3>🎮 Desafio do Evento</h3>
+                    <p class="instruction">Monte: Quando bandeira → “Olá!” / Quando clicar → “Miau!”</p>
+                    <div class="blocks-container" id="available-blocks4">
+                        <div class="block" draggable="true" id="b4-flag">quando clicar em [bandeira]</div>
+                        <div class="block" draggable="true" id="b4-click">quando este sprite for clicado</div>
+                        <div class="block" draggable="true" id="b4-hi">diga “Olá!” por 2s</div>
+                        <div class="block" draggable="true" id="b4-meow">diga “Miau!” por 2s</div>
+                    </div>
+                    <div class="sequence-target" id="target4">
+                        <p>Monte os dois pares: evento + ação.</p>
+                    </div>
+                    <button class="btn btn-module" onclick="checkEvent4()">Verificar Eventos</button>
+                    <p id="msg4"></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🃏 Flashcards</h3>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">O que é um evento?</div>
+                        <div class="flashcard-back">Algo que acontece (clique, tecla) e faz o programa reagir.</div>
+                    </div>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">Onde colocar eventos?</div>
+                        <div class="flashcard-back">Sempre no TOPO do seu bloco de comandos!</div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧠 Quiz Final</h3>
+                    <div class="quiz-question">
+                        <p>1. Qual bloco inicia um evento?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">quando clicar em [bandeira]</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">mover 10 passos</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">se tocar na borda</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>2. Sem eventos, o que acontece?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Nada — o programa não sabe quando começar!</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">O programa roda sozinho</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Ele adivinha o que você quer</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>3. Qual evento usar para pular com espaço?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">quando tecla [espaço] for pressionada</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">quando clicar no sprite</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">se tocar no chão</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+                <div class="tio-note">
+                    💌 <strong>Recado do Tio Edipo:</strong> Eventos são como ouvidos do seu programa. Eles escutam o mundo e respondem com magia. Um dia, vocês vão criar jogos tão incríveis que crianças do mundo todo vão clicar, pular e sorrir por causa do que vocês fizeram. 💫
+                </div>
+                <div class="lesson-section">
+                    <h3>🚀 Próximo Passo: Pratique no Scratch!</h3>
+                    <p>Crie um jogo com <strong>3 eventos diferentes</strong>: bandeira, clique e tecla!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 5: VARIÁVEIS ========== -->
+        <section id="modulo5-page" class="page-content">
+            <div class="container">
+                <h2>Módulo 5: Variáveis – Guarde o que Importa! 🧰</h2>
+                <div class="lesson-section">
+                    <h3>🎯 O que é uma Variável?</h3>
+                    <p>Uma <strong>variável</strong> é uma <strong>caixinha com nome</strong> que guarda um valor.</p>
+                    <p>Ex: 📦 <strong>Pontos = 10</strong>, ❤️ <strong>Vidas = 3</strong></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧩 Como criar no Scratch?</h3>
+                    <p>Clique em <strong>“Variáveis” → “Criar uma variável”</strong>.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>💡 Analogia do Cofrinho</h3>
+                    <div class="analogy">
+                        Seu cofrinho guarda moedas. Todo dia que acha uma, <strong>coloca dentro</strong>.<br>
+                        A variável é um cofrinho <strong>digital</strong> que nunca enche! 🪙
+                    </div>
+                </div>
+                <div class="lesson-section practice-area">
+                    <h3>🎮 Desafio da Variável</h3>
+                    <p class="instruction">Monte: Bandeira → Moedas=0 / Tocar moeda → Moedas+1</p>
+                    <div class="blocks-container" id="available-blocks5">
+                        <div class="block" draggable="true" id="b5-flag">quando clicar em [bandeira]</div>
+                        <div class="block" draggable="true" id="b5-set">definir [Moedas] para [0]</div>
+                        <div class="block" draggable="true" id="b5-touch">quando tocar em [moeda]</div>
+                        <div class="block" draggable="true" id="b5-add">alterar [Moedas] por (1)</div>
+                    </div>
+                    <div class="sequence-target" id="target5">
+                        <p>Monte os dois pares: evento + ação.</p>
+                    </div>
+                    <button class="btn btn-module" onclick="checkVar5()">Verificar Variáveis</button>
+                    <p id="msg5"></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🃏 Flashcards</h3>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">O que é uma variável?</div>
+                        <div class="flashcard-back">Uma caixinha com nome que guarda um valor.</div>
+                    </div>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">Para que serve “alterar por”?</div>
+                        <div class="flashcard-back">Para somar (ou subtrair) um valor à variável atual.</div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧠 Quiz Final</h3>
+                    <div class="quiz-question">
+                        <p>1. O que faz “definir Pontos para 0”?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Coloca o valor inicial como 0</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Apaga a variável</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Mostra o valor, mas não muda</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>2. Como aumentar vidas em 1?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">alterar [Vidas] por (1)</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">definir [Vidas] para [1]</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">mover [Vidas] passos</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>3. Variáveis são úteis para...</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Guardar informações que mudam (pontos, vidas)</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Deixar o código mais bonito</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Fazer o personagem dançar</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+                <div class="tio-note">
+                    💌 <strong>Recado do Tio Edipo:</strong> Vocês não estão só guardando pontos. Estão aprendendo a valorizar o que importa: conquistas, esforço, progresso. E um dia, talvez criem um jogo onde uma criança salva o mundo... e tudo começa com uma variável chamada “Coragem”. ❤️
+                </div>
+                <div class="lesson-section">
+                    <h3>🚀 Próximo Passo: Pratique no Scratch!</h3>
+                    <p>Crie um jogo com <strong>3 variáveis</strong>: moedas, vidas e nível!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 6: MENSAGENS ========== -->
+        <section id="modulo6-page" class="page-content">
+            <div class="container">
+                <h2>Módulo 6: Mensagens – Conversas entre Personagens! 🗨️</h2>
+                <div class="lesson-section">
+                    <h3>🎯 O que é uma Mensagem?</h3>
+                    <p>Uma <strong>mensagem</strong> é um jeito de um personagem <strong>avisar outro</strong> que algo aconteceu.</p>
+                    <p>Ex: 📣 <strong>“dragão, apareça!”</strong></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧩 Como funciona no Scratch?</h3>
+                    <p>Usamos: <code>enviar [mensagem] para todos</code> e <code>quando receber [mensagem]</code></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>💡 Analogia do Apito do Professor</h3>
+                    <div class="analogy">
+                        Na aula, o professor dá um <strong>apito</strong> e todos sabem: “É hora de formar fila!” 🥁<br>
+                        Assim são as mensagens: <strong>um sinal que todos escutam</strong>.
+                    </div>
+                </div>
+                <div class="lesson-section practice-area">
+                    <h3>🎮 Desafio da Mensagem</h3>
+                    <p class="instruction">Monte: Gato envia “brincar” → Cachorro diz “Au au!”</p>
+                    <div class="blocks-container" id="available-blocks6">
+                        <div class="block" draggable="true" id="b6-flag">quando clicar em [bandeira]</div>
+                        <div class="block" draggable="true" id="b6-send">enviar [brincar v] para todos</div>
+                        <div class="block" draggable="true" id="b6-recv">quando receber [brincar v]</div>
+                        <div class="block" draggable="true" id="b6-dog">diga “Au au!” por 2s</div>
+                    </div>
+                    <div class="sequence-target" id="target6">
+                        <p>Monte o bloco do gato e do cachorro.</p>
+                    </div>
+                    <button class="btn btn-module" onclick="checkMsg6()">Verificar Mensagens</button>
+                    <p id="msg6"></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🃏 Flashcards</h3>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">Para que serve “enviar mensagem”?</div>
+                        <div class="flashcard-back">Para avisar outros personagens que algo aconteceu.</div>
+                    </div>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">O que faz “quando receber”?</div>
+                        <div class="flashcard-back">Faz um personagem reagir a uma mensagem específica.</div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧠 Quiz Final</h3>
+                    <div class="quiz-question">
+                        <p>1. Quem pode receber uma mensagem?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Qualquer personagem que esteja esperando por ela</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Só quem enviou</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Só o palco</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>2. Qual bloco envia uma mensagem?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">enviar [mensagem v] para todos</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">diga [mensagem v]</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">tocar som [mensagem v]</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>3. Mensagens são úteis para...</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Coordenar ações entre vários personagens</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Mudar a cor do fundo</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Apenas fazer o personagem falar</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+                <div class="tio-note">
+                    💌 <strong>Recado do Tio Edipo:</strong> Sabem o que é mais lindo? A comunicação. Nas histórias, no teatro, na programação... é tudo sobre <strong>conexão</strong>. Hoje, vocês aprenderam a fazer personagens se entenderem — e isso é o começo de mundos inteiros construídos em harmonia. 🌉
+                </div>
+                <div class="lesson-section">
+                    <h3>🚀 Próximo Passo: Pratique no Scratch!</h3>
+                    <p>Crie uma <strong>peça de teatro digital</strong> com 3 personagens usando mensagens!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULO 7: FUNÇÕES ========== -->
+        <section id="modulo7-page" class="page-content">
+            <div class="container">
+                <h2>Módulo 7: Funções – Seus Blocos Mágicos! 🧙‍♂️</h2>
+                <div class="lesson-section">
+                    <h3>🎯 O que é uma Função?</h3>
+                    <p>Uma <strong>função</strong> é um <strong>comando que você inventa</strong> para fazer várias coisas de uma vez!</p>
+                    <p>Ex: 🧩 <strong>“comemorar vitória”</strong> = mover, girar, trocar traje, tocar som.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧩 Como criar no Scratch?</h3>
+                    <p>Clique em <strong>“Mais Blocos” → “Criar um bloco”</strong>.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>💡 Analogia do Aperto de Mão Secreto</h3>
+                    <div class="analogy">
+                        Vocês e seu amigo têm um <strong>aperto secreto</strong>: ✋ → ✌️ → 👊 → “Uhu!”<br>
+                        Em vez de explicar toda vez, só dizem: <strong>“Vamos fazer o aperto secreto?”</strong> ✨
+                    </div>
+                </div>
+                <div class="lesson-section practice-area">
+                    <h3>🎮 Desafio da Função</h3>
+                    <p class="instruction">Crie “pular e girar”: mover 10 passos + girar 90°</p>
+                    <div class="blocks-container" id="available-blocks7">
+                        <div class="block" draggable="true" id="b7-def">definir pular e girar</div>
+                        <div class="block" draggable="true" id="b7-move">mover (10) passos</div>
+                        <div class="block" draggable="true" id="b7-turn">girar (90) graus</div>
+                        <div class="block" draggable="true" id="b7-use">pular e girar</div>
+                    </div>
+                    <div class="sequence-target" id="target7">
+                        <p>Monte a definição e depois use o bloco.</p>
+                    </div>
+                    <button class="btn btn-module" onclick="checkFunc7()">Verificar Função</button>
+                    <p id="msg7"></p>
+                </div>
+                <div class="lesson-section">
+                    <h3>🃏 Flashcards</h3>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">Para que serve uma função?</div>
+                        <div class="flashcard-back">Para agrupar comandos em um único bloco personalizado.</div>
+                    </div>
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-front">Onde criar funções?</div>
+                        <div class="flashcard-back">Na aba “Mais Blocos” → “Criar um bloco”.</div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h3>🧠 Quiz Final</h3>
+                    <div class="quiz-question">
+                        <p>1. O que acontece ao usar uma função?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Todos os comandos dentro dela são executados</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Apenas o primeiro comando roda</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">O Scratch pergunta se você tem certeza</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>2. Qual a vantagem de usar funções?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Evita repetição e organiza o código</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Deixa o código mais colorido</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Faz o personagem mais rápido</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p>3. Você pode criar quantas funções quiser?</p>
+                        <div class="quiz-option" onclick="selectQuizOption(this, true)">Sim! Invente quantos blocos mágicos quiser!</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Não, só pode uma por projeto</div>
+                        <div class="quiz-option" onclick="selectQuizOption(this, false)">Só se for maior de idade</div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+                <div class="tio-note">
+                    💌 <strong>Recado do Tio Edipo:</strong> Hoje, vocês aprenderam a <strong>criar sua própria linguagem</strong>. Isso é o que faz um programador se tornar um <strong>inventor</strong>. E vocês? Já estão fazendo isso aos 10, 11, 12 anos. Um dia, o mundo vai usar blocos que vocês inventaram. ❤️
+                </div>
+                <div class="conclusion">
+                    <h3>🎉 PARABÉNS, CRIADORES!</h3>
+                    <p>Vocês agora dominam os <strong>7 pilares da programação criativa</strong>:</p>
+                    <p>
+                        1️⃣ <strong>Sequência</strong> – ordem com propósito<br>
+                        2️⃣ <strong>Repetição</strong> – eficiência com inteligência<br>
+                        3️⃣ <strong>Decisão</strong> – escolhas com lógica<br>
+                        4️⃣ <strong>Eventos</strong> – reação com emoção<br>
+                        5️⃣ <strong>Variáveis</strong> – memória com valor<br>
+                        6️⃣ <strong>Mensagens</strong> – comunicação com harmonia<br>
+                        7️⃣ <strong>Funções</strong> – invenção com coragem
+                    </p>
+                    <p>E o mais lindo? <strong>Vocês não estão no fim… estão só no começo.</strong></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Aventuras na Programação. Feito com HTML, CSS, JavaScript e muito amor! 💡</p>
+            <p style="margin-top: 8px; font-size: 0.85rem;">
+                Scratch is available for free thanks to support from our donors. We are grateful to our Founding Partners: Massachusetts Institute of Technology, National Science Foundation, Siegel Family Endowment, and LEGO Foundation.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== NAVEGAÇÃO ==========
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // ========== FLASHCARDS ==========
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // ========== QUIZ ==========
+        function selectQuizOption(option, isCorrect) {
+            const q = option.closest('.quiz-question');
+            q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+            option.classList.add('selected');
+            const feedback = q.querySelector('.quiz-feedback');
+            if (isCorrect) {
+                feedback.className = 'quiz-feedback correct';
+                feedback.textContent = '✅ Correto!';
+            } else {
+                feedback.className = 'quiz-feedback incorrect';
+                feedback.textContent = '❌ Revise a explicação!';
+            }
+        }
+
+        // ========== DRAG & DROP UTIL ==========
+        function setupDragDrop(availableId, targetId) {
+            const available = document.getElementById(availableId);
+            const target = document.getElementById(targetId);
+            if (!available || !target) return;
+
+            const blocks = available.querySelectorAll('.block');
+            blocks.forEach(block => {
+                block.addEventListener('dragstart', e => {
+                    e.dataTransfer.setData('text/plain', block.id);
+                });
+            });
+
+            target.addEventListener('dragover', e => e.preventDefault());
+            target.addEventListener('drop', e => {
+                e.preventDefault();
+                const id = e.dataTransfer.getData('text/plain');
+                const block = document.getElementById(id).cloneNode(true);
+                block.draggable = false;
+                block.style.cursor = 'default';
+                if (target.querySelector('p')) target.innerHTML = '';
+                target.appendChild(block);
+            });
+        }
+
+        // ========== MÓDULO 1: SEQUÊNCIA ==========
+        setupDragDrop('available-blocks1', 'target1');
+        function checkSequence1() {
+            const children = Array.from(document.getElementById('target1').children).map(el => el.id);
+            const correct = ['b1-1', 'b1-2', 'b1-3'];
+            const msg = document.getElementById('msg1');
+            if (JSON.stringify(children) === JSON.stringify(correct)) {
+                msg.innerHTML = '✅ Sequência correta!';
+            } else {
+                msg.innerHTML = '❌ Revise a ordem: Frente → Direita → Frente.';
+            }
+        }
+
+        // ========== MÓDULO 2: LOOP ==========
+        setupDragDrop('available-blocks2', 'target2');
+        function checkLoop2() {
+            const target = document.getElementById('target2');
+            const children = Array.from(target.children);
+            const msg = document.getElementById('msg2');
+            if (children.length < 3) {
+                msg.innerHTML = '❌ Arraste o bloco “Repetir” e os dois comandos.';
+                return;
+            }
+            const first = children[0].id;
+            const cmds = children.slice(1).map(c => c.id);
+            if (first === 'b2-loop' && cmds.length === 2 && cmds[0] === 'b2-move' && cmds[1] === 'b2-turn') {
+                msg.innerHTML = '✅ Loop perfeito! O robô vai dançar!';
+            } else {
+                msg.innerHTML = '❌ Ordem correta: Repetir → Mover → Girar.';
+            }
+        }
+
+        // ========== MÓDULO 3: CONDICIONAL ==========
+        setupDragDrop('available-blocks3', 'target3');
+        function checkCond3() {
+            const children = Array.from(document.getElementById('target3').children).map(el => el.id);
+            const msg = document.getElementById('msg3');
+            if (children.length === 2 && children[0] === 'b3-if' && children[1] === 'b3-say') {
+                msg.innerHTML = '✅ Perfeito! O gato agora toma decisões!';
+            } else {
+                msg.innerHTML = '❌ Monte: Se tocar no osso → Dizer “Miau!...”';
+            }
+        }
+
+        // ========== MÓDULO 4: EVENTOS ==========
+        setupDragDrop('available-blocks4', 'target4');
+        function checkEvent4() {
+            const children = Array.from(document.getElementById('target4').children).map(el => el.id);
+            const msg = document.getElementById('msg4');
+            const expected = ['b4-flag', 'b4-hi', 'b4-click', 'b4-meow'];
+            if (JSON.stringify(children) === JSON.stringify(expected)) {
+                msg.innerHTML = '✅ Incrível! Seus personagens reagem ao mundo!';
+            } else {
+                msg.innerHTML = '❌ Revise: Bandeira → Olá! / Clique → Miau!';
+            }
+        }
+
+        // ========== MÓDULO 5: VARIÁVEIS ==========
+        setupDragDrop('available-blocks5', 'target5');
+        function checkVar5() {
+            const children = Array.from(document.getElementById('target5').children).map(el => el.id);
+            const msg = document.getElementById('msg5');
+            const expected = ['b5-flag', 'b5-set', 'b5-touch', 'b5-add'];
+            if (JSON.stringify(children) === JSON.stringify(expected)) {
+                msg.innerHTML = '✅ Perfeito! Seu jogo agora conta moedas!';
+            } else {
+                msg.innerHTML = '❌ Revise: Bandeira → definir=0 / Tocar → alterar+1';
+            }
+        }
+
+        // ========== MÓDULO 6: MENSAGENS ==========
+        setupDragDrop('available-blocks6', 'target6');
+        function checkMsg6() {
+            const children = Array.from(document.getElementById('target6').children).map(el => el.id);
+            const msg = document.getElementById('msg6');
+            const expected = ['b6-flag', 'b6-send', 'b6-recv', 'b6-dog'];
+            if (JSON.stringify(children) === JSON.stringify(expected)) {
+                msg.innerHTML = '✅ Maravilhoso! O gato e o cachorro estão conversando!';
+            } else {
+                msg.innerHTML = '❌ Revise: Bandeira → enviar / Receber → dizer';
+            }
+        }
+
+        // ========== MÓDULO 7: FUNÇÕES ==========
+        setupDragDrop('available-blocks7', 'target7');
+        function checkFunc7() {
+            const children = Array.from(document.getElementById('target7').children).map(el => el.id);
+            const msg = document.getElementById('msg7');
+            const expected = ['b7-def', 'b7-move', 'b7-turn', 'b7-use'];
+            if (JSON.stringify(children) === JSON.stringify(expected)) {
+                msg.innerHTML = '✅ Incrível! Você criou seu primeiro bloco mágico!';
+            } else {
+                msg.innerHTML = '❌ Revise: definir → mover → girar → usar';
+            }
+        }
+    </script>
+</body>
+</html>
+
